@@ -1,0 +1,14 @@
+# Prevent directory browsing
+Options -Indexes
+
+# Allow only specific file types to be downloaded
+<FilesMatch "\.(pdf|doc|docx|ppt|pptx|xls|xlsx|txt|zip|rar)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Block PHP execution in uploads directory
+<FilesMatch "\.php$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
